@@ -124,7 +124,8 @@ private fun instructions(exercise: Exercise): String = when (exercise) {
     is Exercise.Warmup ->
         "Primero escucha la melodía. Después cántala suave con \"${exercise.syllables}\" siguiendo la línea."
     is Exercise.Rhythm ->
-        "Escucha la cuenta 1, 2, 3, 4. Luego da una palmada cada vez que el tambor se ilumine."
+        "Escucha la cuenta 1, 2, 3, 4. Luego da una palmada cada vez que el tambor se ilumine" +
+            if (exercise.rests.isEmpty()) "." else ", y quédate en silencio cuando veas 🤫."
 }
 
 private fun cheer(stars: Int): String = when (stars) {

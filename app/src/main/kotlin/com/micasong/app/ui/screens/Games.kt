@@ -274,8 +274,12 @@ fun RhythmGame(exercise: Exercise.Rhythm, character: String, onDone: (Int) -> Un
             // No clicks during the beats: the microphone would hear them as claps.
             for (index in 0 until exercise.beats) {
                 waitUntil(firstBeatWall + index * interval)
-                prompt = "¡Palmada!"
                 beat = index
+                if (index in exercise.rests) {
+                    prompt = "🤫 Silencio…"
+                    continue
+                }
+                prompt = "¡Palmada!"
                 flash = true
                 launch {
                     delay(150)
@@ -292,7 +296,7 @@ fun RhythmGame(exercise: Exercise.Rhythm, character: String, onDone: (Int) -> Un
             offset += chunk.size
         }
         val onsets = OnsetDetector(Microphone.SAMPLE_RATE).detect(samples)
-        val beats = (0 until exercise.beats).map { firstBeatWall + it * interval - micStartWall }
+        val beats = exercise.clapBeats.map { firstBeatWall + it * interval - micStartWall }
         onDone(Stars.rhythm(RhythmScorer.score(onsets, beats)))
     }
 

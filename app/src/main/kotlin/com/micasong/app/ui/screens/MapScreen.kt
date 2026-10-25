@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,6 +100,7 @@ fun MapScreen(progress: Progress, onLevel: (Level) -> Unit, onCharacters: () -> 
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun IslandCard(island: Island, progress: Progress, blocked: Boolean, onLevel: (Level) -> Unit) {
     Card(
@@ -108,7 +111,10 @@ private fun IslandCard(island: Island, progress: Progress, blocked: Boolean, onL
         Column(Modifier.padding(16.dp)) {
             Text("${island.emoji()} ${island.title}", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.size(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 for (level in Levels.forIsland(island)) {
                     val open = !blocked && GameRules.isUnlocked(level, progress)
                     LevelBubble(level, progress.bestStars[level.id] ?: 0, open) { onLevel(level) }
@@ -123,18 +129,18 @@ private fun LevelBubble(level: Level, stars: Int, open: Boolean, onClick: () -> 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier
-                .size(64.dp)
+                .size(52.dp)
                 .clip(CircleShape)
                 .background(if (open) Color.White else Color.White.copy(alpha = 0.4f))
                 .clickable(enabled = open, onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
-            Text(if (open) level.number.toString() else "🔒", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(if (open) level.number.toString() else "🔒", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
         Text(
             "★".repeat(stars) + "☆".repeat(3 - stars),
             color = Gold,
-            fontSize = 16.sp,
+            fontSize = 12.sp,
             textAlign = TextAlign.Center,
         )
     }
